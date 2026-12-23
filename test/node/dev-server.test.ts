@@ -17,7 +17,11 @@ import { placeOrder } from '../support/orders.js';
 async function perRequestApp(options: () => AppOptions): Promise<TestApp> {
   const db = await createTestDb();
   await insertCartFixture(db);
-  const withDb = () => ({ ...options(), db });
+  // The guest session starts at T0 and lasts 30 days, so the app must run on the same clock.
+  const withDb = () => {
+    const built = options();
+    return { ...built, db, security: { ...built.security, now: () => T0 } };
+  };
   const get = (path: string, init?: RequestInit) =>
     Promise.resolve(createApp(withDb()).request(path, init));
   return {

@@ -2,21 +2,18 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 
 import { gyral } from '@gyral/core/vite';
-import { componentModules, scanEntries } from './vite.components.js';
+import { componentModules } from './vite.components.js';
 
 export default defineConfig({
   test: {
     projects: [
       {
-        // `optimize: 'auto'`: Vite's startup scan starts at the component modules, the entries
-        // scanEntries() adds and this project's tests, so every browser import (axe-core
+        // `optimize: 'auto'`: Vite's startup scan starts at the component modules,
+        // componentModules and this project's tests, so every browser import (axe-core
         // included) is pre-bundled before the first test and Vite never re-optimizes mid-run
         // (ADR 0001). Vitest isn't a custom server, so 'auto' is named here; gyralDevServer gets
         // it by default.
-        plugins: [
-          gyral({ optimize: 'auto', components: { modules: componentModules } }),
-          scanEntries(),
-        ],
+        plugins: [gyral({ optimize: 'auto', components: { modules: componentModules } })],
         test: {
           name: 'browser',
           include: ['src/ui/**/*.test.ts', 'test/browser/**/*.test.ts'],

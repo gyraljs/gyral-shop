@@ -65,3 +65,22 @@ describe('user-supplied content in rendered pages', () => {
     }
   });
 });
+
+// Hono's RegExpRouter ran no wildcard middleware for these paths before 4.13.16
+// (GHSA-h7mg-cq63-vhpq). The shop's routes select TrieRouter, which always did.
+describe('paths with an encoded line break', () => {
+  it.each(['%0A', '%0D', '%E2%80%A8', '%E2%80%A9'])(
+    'get the security headers and the admin guard (%s)',
+    async (lineBreak) => {
+      const test = await testApp();
+      const missing = await test.get(`/no-such-page${lineBreak}`);
+      expect(missing.status).toBe(404);
+      expect(missing.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(missing.headers.get('cross-origin-opener-policy')).toBe('same-origin');
+
+      const admin = await test.get(`/admin/orders${lineBreak}`);
+      expect(admin.status).toBe(303);
+      expect(admin.headers.get('location')).toContain('/account/login?next=');
+    },
+  );
+});
