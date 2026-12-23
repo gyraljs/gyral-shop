@@ -5,7 +5,7 @@ Status: **accepted** (2026-10-04)
 - **TypeScript, strict, no Effect in app code.** Gyral 0.1 used Effect internally (0.2 dropped it); either way that is its
   business. App code uses plain TypeScript: tagged unions for results and errors, Promises
   for async. ESLint rejects `effect` imports.
-- **Gyral** (core, http, router, time, ssr, testing), exact npm 0.3.8 (see the stable release addenda). Gyral
+- **Gyral** (core, http, router, time, ssr, testing), exact npm 0.3.10 (see the stable release addenda). Gyral
   has its own view layer since 0.3; the app imports `html`, `css`, `each`, `raw`, hooks and
   `prop` from `@gyral/core` and has no Lit dependency.
 - **Hono** for routes and middleware, SSR via `@gyral/ssr`, served on Node by Gyral's adapter
@@ -377,3 +377,27 @@ Held back as too young: eslint 10.13.0 (until 2026-10-30), typescript-eslint 8.7
 server answers cross-origin requests), in esbuild 0.18.20 under drizzle-kit's `@esbuild-kit`
 loader. drizzle-kit 0.31.11 is its newest release, and nothing here starts esbuild's server, so
 it isn't reachable.
+
+## Addendum: Gyral 0.3.10 and security updates (2026-12-23)
+
+All six Gyral packages moved to exact registry 0.3.10, with no app code to change, and their
+expired `minimumReleaseAgeExclude` entries are gone (bead shop-1nq). `scanEntries()` is gone
+too: since 0.3.9, `optimize: 'auto'` scans the client entry and `components.modules` itself
+(gyral-5zi). A trial import in `contact.ts`, and another in the client entry, were each
+pre-bundled when the dev server started, with no reload. The client JS goes from 250,749 to
+250,937 bytes raw (+43 gzipped), in 40 files both times, and `pnpm perf` measures the same LCP
+as before the update on the same machine.
+
+The other updates clear advisories: Hono 4.13.24, Vite 8.3.8, parse5 8.1.1, ESLint 10.16.0 and
+typescript-eslint 8.75.0 (for minimatch), with `cross-spawn`, `ws` and `semver` refreshed in the
+lockfile. typescript-eslint reports Vite's deprecated `rollupOptions`, now `rolldownOptions`.
+The image and CI run Node 24.24.0, which ends 24.22.1's security exception. The CI actions are
+pnpm/action-setup v6.1.1 and setup-node v7.2.0.
+
+GHSA-h7mg-cq63-vhpq (Hono's RegExpRouter runs no wildcard middleware for a path with an encoded
+line break) did not affect the shop: `/themes/:file` makes Hono fall back to TrieRouter. Nothing
+guaranteed that, so `security-checklist.test.ts` now checks the headers and the admin guard.
+
+`pnpm audit` still reports two advisories. The low one in Hono concerns AWS Lambda only and is
+fixed in 4.13.26 (two weeks old on 2026-12-26). The moderate one is esbuild's, unchanged from the
+2026-10-29 addendum. The remaining dependencies wait for the next routine update.

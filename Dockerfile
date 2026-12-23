@@ -7,10 +7,7 @@
 # The base image (Debian 13 trixie since 2026-10-29) is pinned by digest (the multi-arch index) and
 # moves only to a Node 24 patch that is two weeks old (Gyral's ADR 0032):
 # `docker buildx imagetools inspect node:24.x.y-trixie-slim`, then update the default below.
-# Security exception (gyral-337.8): 24.22.1, released 2026-10-20, fixes CVE-2026-111497 (Brotli
-# decoder overflow) and HTTP agent and TLS flaws, and this image serves HTTP, so it came in early.
-# The exception ends on 2026-11-03.
-ARG NODE_IMAGE=node:24.22.1-trixie-slim@sha256:89c5244bc22a9bc3287d89ebc7e49b9cb5bb84cd40e6175ac3421d5a9f68b95a
+ARG NODE_IMAGE=node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 
 # pnpm at the version package.json's packageManager names, through Node 24's corepack.
 # pnpm-workspace.yaml carries the install settings: the release-age gate and its exclusions,
