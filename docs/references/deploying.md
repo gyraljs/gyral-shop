@@ -3,15 +3,15 @@
 How the owner runs the public demo on the VPS, behind the Traefik that already serves
 `mcp.gyral.dev`. Why it works this way: [ADR 0007](../design-docs/0007-deployment.md).
 
-What runs: one container from `docker-push.xode.app/gyraljs/gyral-shop`, pinned by digest,
-with a named volume for the SQLite database. On an empty volume it migrates and seeds itself
+What runs: one container from `tztcloud/gyral-shop` on Docker Hub, pinned by digest, with a
+named volume for the SQLite database. On an empty volume it migrates and seeds itself
 before it listens, and every night at `DEMO_RESET_AT` it puts the store back to the seed.
 
 ## Settings
 
 | Variable              | Value on the VPS                    | Notes                                                                   |
 | --------------------- | ----------------------------------- | ----------------------------------------------------------------------- |
-| `GYRAL_SHOP_IMAGE`    | `registry…/gyral-shop@sha256:…`     | The digest printed by the push (below). Never a moving tag.             |
+| `GYRAL_SHOP_IMAGE`    | `tztcloud/gyral-shop@sha256:…`      | The digest printed by the push (below). Never a moving tag.             |
 | `SITE_ORIGIN`         | `https://demo-shop.gyral.dev`       | Must equal the image's `SITE_ORIGIN` build argument.                    |
 | `APP_SECRET`          | `openssl rand -hex 32`              | Signs order-access cookies and checkout keys. Required.                 |
 | `SEED_ADMIN_PASSWORD` | `openssl rand -base64 18`           | `admin@shop.test`'s password, applied at every reset. Never the default |
@@ -90,7 +90,8 @@ The container is replaced and the database kept. Pending migrations run at start
 
 ## Roll back
 
-Put the previous digest back in `GYRAL_SHOP_IMAGE` and run `docker compose up -d`. Migrations
+Put the previous value back in `GYRAL_SHOP_IMAGE` and run `docker compose up -d` (images pushed
+before 2026-12-23 are at `docker-push.xode.app/gyraljs/gyral-shop`, not on Docker Hub). Migrations
 only go forward: if the newer image migrated the database and the older one fails on it,
 start from a fresh volume (the store is reseeded at startup; only today's demo data is lost):
 
@@ -120,12 +121,12 @@ with Docker (the VPS is `linux/amd64`; pass `--platform linux/amd64` when buildi
 ```sh
 pnpm install && pnpm check              # after moving @gyral/* to the new release
 SHA=$(git rev-parse HEAD)
-IMAGE=docker-push.xode.app/gyraljs/gyral-shop
+IMAGE=tztcloud/gyral-shop
 docker build \
   --build-arg SITE_ORIGIN=https://demo-shop.gyral.dev \
   --build-arg SOURCE_REVISION="$SHA" \
   -t "$IMAGE:sha-$SHA" -t "$IMAGE:latest" .
-docker login docker-push.xode.app        # once: pushes need it; pulls are anonymous
+docker login                             # once: pushes need it; pulls are anonymous
 docker push "$IMAGE:sha-$SHA" && docker push "$IMAGE:latest"
 docker buildx imagetools inspect "$IMAGE:sha-$SHA" | grep -m1 Digest   # → GYRAL_SHOP_IMAGE
 ```
