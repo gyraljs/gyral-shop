@@ -5,7 +5,7 @@ Status: **accepted** (2026-10-04)
 - **TypeScript, strict, no Effect in app code.** Gyral 0.1 used Effect internally (0.2 dropped it); either way that is its
   business. App code uses plain TypeScript: tagged unions for results and errors, Promises
   for async. ESLint rejects `effect` imports.
-- **Gyral** (core, http, router, time, ssr, testing), exact npm 0.3.10 (see the stable release addenda). Gyral
+- **Gyral** (core, http, router, time, ssr, testing), exact npm 0.3.11 (see the stable release addenda). Gyral
   has its own view layer since 0.3; the app imports `html`, `css`, `each`, `raw`, hooks and
   `prop` from `@gyral/core` and has no Lit dependency.
 - **Hono** for routes and middleware, SSR via `@gyral/ssr`, served on Node by Gyral's adapter
@@ -401,3 +401,20 @@ guaranteed that, so `security-checklist.test.ts` now checks the headers and the 
 `pnpm audit` still reports two advisories. The low one in Hono concerns AWS Lambda only and is
 fixed in 4.13.26 (two weeks old on 2026-12-26). The moderate one is esbuild's, unchanged from the
 2026-10-29 addendum. The remaining dependencies wait for the next routine update.
+
+## Addendum: Gyral 0.3.11 and the December update (2026-12-25)
+
+All six Gyral packages moved to exact registry 0.3.11, a maintenance release with no app code to
+change. It is the owner-verified release, so it comes in early through exact
+`minimumReleaseAgeExclude` entries until 2027-01-06.
+
+Every other dependency is now at its newest version that is two weeks old: Vite 8.4.2, Vitest and
+`@vitest/browser-playwright` 5.1.2, Playwright 1.66.0, valibot 1.6.0, axe-core and
+`@axe-core/playwright` 4.14.1, prettier 3.10.2, globals 17.15.0, `@types/node` 26.6.12 and pnpm
+12.29.0. Two majors stay out, each a change of its own: TypeScript 7 (typescript-eslint supports
+only `<6.1`) and Hono 5.
+
+The client JS goes from 250,937 to 251,100 bytes raw (+78 gzipped), in 40 files both times, and
+`pnpm perf` stays within its budgets. The image builds with pnpm 12.29.0 and, run read-only with an
+empty volume, seeds itself and serves its pages. `pnpm audit` reports the same two advisories as
+the previous addendum.

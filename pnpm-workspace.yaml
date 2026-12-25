@@ -2,6 +2,17 @@
 # https://github.com/gyraljs/gyral/blob/main/docs/design-docs/0032-dependency-updates.md).
 minimumReleaseAge: 20160
 
+# Gyral 0.3.11 (published 2026-12-23) is the owner-approved, verified release, so it comes in
+# early (ADR 0032's exception for a Gyral release). pnpm 12 checks the lockfile against the age
+# gate too. Remove these once 0.3.11 is two weeks old (2027-01-06).
+minimumReleaseAgeExclude:
+  - '@gyral/core@0.3.11'
+  - '@gyral/http@0.3.11'
+  - '@gyral/router@0.3.11'
+  - '@gyral/ssr@0.3.11'
+  - '@gyral/testing@0.3.11'
+  - '@gyral/time@0.3.11'
+
 # pnpm 12 fails an install whose dependencies have build scripts it was not told about
 # (strictDepBuilds). esbuild (under tsx and drizzle-kit) installs its binary through an
 # optional platform package; its postinstall only re-checks that binary, and pnpm 10 never ran it.
