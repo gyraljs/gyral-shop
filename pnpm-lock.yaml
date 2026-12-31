@@ -171,19 +171,19 @@ importers:
         version: 10.6.0
       '@gyral/core':
         specifier: 0.3.10
-        version: 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       '@gyral/http':
         specifier: 0.3.10
-        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))
+        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))
       '@gyral/router':
         specifier: 0.3.10
-        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))
+        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))
       '@gyral/ssr':
         specifier: 0.3.10
-        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       '@gyral/time':
         specifier: 0.3.10
-        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))
+        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))
       '@libsql/client':
         specifier: 0.18.0
         version: 0.18.0
@@ -194,11 +194,11 @@ importers:
         specifier: 4.13.24
         version: 4.13.24
       tsx:
-        specifier: 4.23.15
-        version: 4.23.15
+        specifier: 4.23.16
+        version: 4.23.16
       valibot:
-        specifier: 1.5.0
-        version: 1.5.0(typescript@6.0.3)
+        specifier: 1.6.0
+        version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.0
@@ -208,13 +208,13 @@ importers:
         version: 10.0.1(eslint@10.16.0)
       '@gyral/testing':
         specifier: 0.3.10
-        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))(vitest@5.0.5)
+        version: 0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))(vitest@5.0.5)
       '@types/node':
         specifier: 26.6.5
         version: 26.6.5
       '@vitest/browser-playwright':
         specifier: 5.0.5
-        version: 5.0.5(playwright@1.64.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))(vitest@5.0.5)
+        version: 5.0.5(playwright@1.64.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))(vitest@5.0.5)
       axe-core:
         specifier: 4.14.0
         version: 4.14.0
@@ -253,10 +253,10 @@ importers:
         version: 8.75.0(eslint@10.16.0)(typescript@6.0.3)
       vite:
         specifier: 8.3.8
-        version: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
+        version: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)
       vitest:
         specifier: 5.0.5
-        version: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
 
 packages:
 
@@ -1822,8 +1822,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tsx@4.23.15:
-    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -1859,8 +1859,8 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -2288,41 +2288,41 @@ snapshots:
 
   '@faker-js/faker@10.6.0': {}
 
-  '@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))':
     dependencies:
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
       eslint: 10.16.0
       parse5: 8.1.1
-      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)
 
-  '@gyral/http@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))':
+  '@gyral/http@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))':
     dependencies:
-      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       '@standard-schema/spec': 1.1.0
 
-  '@gyral/router@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))':
+  '@gyral/router@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))':
     dependencies:
-      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
 
-  '@gyral/ssr@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@gyral/ssr@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))':
     dependencies:
-      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
-      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)
 
-  '@gyral/testing@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))(vitest@5.0.5)':
+  '@gyral/testing@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))(vitest@5.0.5)':
     dependencies:
-      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       '@sinonjs/fake-timers': 15.4.0
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
-      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
 
-  '@gyral/time@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)))':
+  '@gyral/time@0.3.10(@gyral/core@0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)))':
     dependencies:
-      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@gyral/core': 0.3.10(eslint@10.16.0)(parse5@8.1.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -2619,30 +2619,30 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitest/browser-playwright@5.0.5(playwright@1.64.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))(vitest@5.0.5)':
+  '@vitest/browser-playwright@5.0.5(playwright@1.64.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))(vitest@5.0.5)':
     dependencies:
-      '@vitest/browser': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))(vitest@5.0.5)
-      '@vitest/mocker': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@vitest/browser': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))(vitest@5.0.5)
+      '@vitest/mocker': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       playwright: 1.64.1
       tinyrainbow: 3.2.0
-      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))(vitest@5.0.5)':
+  '@vitest/browser@5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))(vitest@5.0.5)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@vitest/mocker': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       '@vitest/ui': 5.0.5(vitest@5.0.5)
       '@vitest/utils': 5.0.5
       magic-string: 1.4.3
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -2650,14 +2650,14 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/mocker@5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@vitest/mocker@5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.0.5
       estree-walker: 3.0.3
       magic-string: 1.4.3
     optionalDependencies:
-      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)
 
   '@vitest/pretty-format@5.0.5':
     dependencies:
@@ -2673,7 +2673,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
 
   '@vitest/utils@5.0.5':
     dependencies:
@@ -2755,7 +2755,7 @@ snapshots:
       '@drizzle-team/brocli': 0.10.2
       '@esbuild-kit/esm-loader': 2.6.5
       esbuild: 0.25.12
-      tsx: 4.23.15
+      tsx: 4.23.16
 
   drizzle-orm@0.45.4(@libsql/client@0.18.0):
     optionalDependencies:
@@ -3239,7 +3239,7 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  tsx@4.23.15:
+  tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
@@ -3277,11 +3277,11 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  valibot@1.5.0(typescript@6.0.3):
+  valibot@1.6.0(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
 
-  vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15):
+  vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3292,12 +3292,12 @@ snapshots:
       '@types/node': 26.6.5
       esbuild: 0.28.2
       fsevents: 2.3.3
-      tsx: 4.23.15
+      tsx: 4.23.16
 
-  vitest@5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)):
+  vitest@5.0.5(@types/node@26.6.5)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
+      '@vitest/mocker': 5.0.5(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -3308,11 +3308,11 @@ snapshots:
       tinybench: 6.2.2
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.5
-      '@vitest/browser-playwright': 5.0.5(playwright@1.64.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))(vitest@5.0.5)
+      '@vitest/browser-playwright': 5.0.5(playwright@1.64.1)(vite@8.3.8(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.16))(vitest@5.0.5)
       '@vitest/ui': 5.0.5(vitest@5.0.5)
     transitivePeerDependencies:
       - msw
